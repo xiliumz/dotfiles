@@ -9,3 +9,6 @@
 [submodule ".tmux/plugins/tpm"]
 	path = .tmux/plugins/tpm
 	url = https://github.com/tmux-plugins/tpm.git
+[submodule ".config/home-manager"]
+	path = .config/home-manager
+	url = https://github.com/xiliumz/home-manager.git
