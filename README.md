@@ -1,3 +1,5 @@
+> **Branch:** `nixos` (without the `.config/home-manager` submodule).
+
 ### 🧰 Setup
 
 ```bash
@@ -5,7 +7,7 @@
 git init --bare "$HOME/.dotfiles"
 
 # 2. Add the dot alias permanently
-echo "alias dot='/usr/bin/git --git-dir=\$HOME/.dotfiles/ --work-tree=\$HOME'" >> ~/.bashrc
+echo "alias dot='git --git-dir=\$HOME/.dotfiles/ --work-tree=\$HOME'" >> ~/.bashrc
 
 # 3. Reload the shell configuration
 source ~/.bashrc
@@ -53,17 +55,22 @@ The parent dotfiles repository stores the exact commit of the Neovim repository 
 ### 💻 Setup on a New Machine
 
 ```bash
-# Clone the bare dotfiles repository
-git clone --bare https://github.com/xiliumz/dotfiles.git "$HOME/.dotfiles"
+# Clone the bare dotfiles repository on the nixos branch
+git clone --bare -b nixos https://github.com/xiliumz/dotfiles.git "$HOME/.dotfiles"
 
 # Make dot available in this shell
-alias dot='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
+alias dot='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 
 # Check out dotfiles into $HOME
 dot checkout
 
 # Hide unrelated files
 dot config --local status.showUntrackedFiles no
+
+# Track origin/nixos so `dot pull` stays on this branch
+dot config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+dot fetch origin
+dot branch --set-upstream-to=origin/nixos nixos
 
 # Restore submodules
 dot submodule update --init --recursive
